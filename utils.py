@@ -1,0 +1,42 @@
+import os
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+#配置保存文件
+expconfigs_path = "./MyExpConfigs/"
+
+
+def to_ns(context):
+    #如果是dict，创建simplenamespace对象
+    if isinstance(context, dict):
+        return SimpleNamespace(**{k: to_ns(v)  for k, v in context.items()})
+    #遍历list(tuple/set/datetime 不可能从 JSON 里来)，检测内部是否是dict
+    if isinstance(context, list):
+        return [to_ns(ctx) for ctx in context]
+    return context
+
+def init():
+
+    print("可选择的模型参数配置如下：")
+    file_len = 0
+    #所有配置文件
+    config_file_names = os.listdir(expconfigs_path)
+    #遍历选择
+    for idx, config_file_name in enumerate(config_file_names, start=1):
+        print(f"{idx}.{config_file_name}")
+        #不适用len函数，赋值到最后一个就好
+        file_len = idx
+    
+    opt_config = input("请选择模型参数:")
+    #直到选对
+    while not (opt_config.isdigit() and 1 <= int(opt_config) <= file_len):
+        opt_config = input("请选择模型参数:")
+    
+    with open(expconfigs_path + config_file_names[int(opt_config) - 1], 'r', encoding='utf-8') as f:
+        expConfig = json.load(f)
+    
+    return to_ns(expConfig)
+
+if __name__ == "__main__":
+    print(f"选择的配置:{init()}")

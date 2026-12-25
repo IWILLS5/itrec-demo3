@@ -1,0 +1,10 @@
+{
+    "dataConfig" : {
+        "dataset" : {
+            "train": "../../datas/2.demo3指令微调/bc2gm1/train.json",
+            "dev": "../../datas/2.demo3指令微调/bc2gm1/dev.json",
+            "test": "../../datas/2.demo3指令微调/bc2gm1/test.json",
+            "labels":"../../datas/2.demo3指令微调/bc2gm1/labels.json"
+        }
+    }
+}
