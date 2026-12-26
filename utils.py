@@ -33,9 +33,24 @@ def init():
     while not (opt_config.isdigit() and 1 <= int(opt_config) <= file_len):
         opt_config = input("请选择模型参数:")
     
+    #1.加载expConfig
     with open(expconfigs_path + config_file_names[int(opt_config) - 1], 'r', encoding='utf-8') as f:
         expConfig = json.load(f)
-    
+
+    #2.加载数据集识别的实体类型
+    labels_path = expConfig['dataConfig']['dataset']['labels']
+    with open(labels_path, 'r', encoding="utf-8") as f:
+        entity_types = json.load(f)
+    #构造system提示词
+    system_prompt = (
+        f"Extract {', '.join(entity_types)} mentions exactly as written. "
+        "Return only a JSON list of objects with name, type, and pos. "
+        f"The type must be one of: {', '.join(entity_types)}. "
+        "Use zero-based character spans [start, end), with end exclusive. "
+        "Return [] if none."
+    )
+    expConfig['exp']['system_prompt'] = system_prompt
+    #namespace表达
     return to_ns(expConfig)
 
 if __name__ == "__main__":

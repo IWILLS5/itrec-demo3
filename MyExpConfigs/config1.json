@@ -6,5 +6,8 @@
             "test": "../../datas/2.demo3指令微调/bc2gm1/test.json",
             "labels":"../../datas/2.demo3指令微调/bc2gm1/labels.json"
         }
+    },
+    "exp" : {
+        "system_prompt" : ""
     }
 }
