@@ -5,9 +5,28 @@
             "dev": "../../datas/2.demo3指令微调/bc2gm1/dev.json",
             "test": "../../datas/2.demo3指令微调/bc2gm1/test.json",
             "labels":"../../datas/2.demo3指令微调/bc2gm1/labels.json"
-        }
+        },
+        "batch_size" : 4,
+        "num_workers" : 4
     },
-    "exp" : {
-        "system_prompt" : ""
+    "expConfig" : {
+        "model" : "Qwen/Qwen2.5-7B",
+        "system_prompt" : "",
+        "epochs" : 10,
+        "warmup" : 0.1,
+        "ignore_index" : -100,
+        "lr" : 5e-5,
+        "weight_decay" : 0.01,
+        "eps" : 1e-8,
+        "output_folder" : "../../outputs/demo3"
+    },
+    "loraConfig":{
+        "task_type" : "",
+        "target_modeules" : ["q_proj", "v_proj"],
+        "inference_mode" : "False",
+        "r" : 8,
+        "lora_alpha" : 16,
+        "lora_dropout" : 0.1,
+        "bias" : "none"
     }
 }

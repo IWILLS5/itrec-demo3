@@ -7,11 +7,12 @@ from transformers import AutoTokenizer
 from utils import init
 
 class Bc2gm1_Datasets(Dataset):
-    def __init__(self, data_path, tokenizer, system_prompt):
+    def __init__(self, data_path, tokenizer, system_prompt, ignore_index = -100):
         super().__init__()
 
         self.tokenizer = tokenizer
         self.system_prompt = system_prompt
+        self.ignore_index = ignore_index
 
         self.sentences, self.entities = [], []
 
@@ -62,10 +63,15 @@ class Bc2gm1_Datasets(Dataset):
 
         #将prompt的labels设置为-100，不参与loss计算
         for idx, ids in enumerate(prompt_ids):
-            labels[idx, : len(ids)] = -100
+            labels[idx, : len(ids)] = self.ignore_index
         #将padding填充的labels设置为0
-        labels[inputs['attention_mask'] == 0] = -100
-        inputs["labels"] = labels
+        labels[inputs['attention_mask'] == 0] = self.ignore_index
+
+        #标签对齐，将labels左移一位，并-100补齐
+        shift_labels = torch.full_like(labels, self.ignore_index)
+        shift_labels[:, :-1] = labels[:, 1:]
+
+        inputs["labels"] = shift_labels
   
         return inputs
     
